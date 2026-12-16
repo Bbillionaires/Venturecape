@@ -2,7 +2,9 @@
 
 _Last updated: 2026-12-16. Status reflects what was actually built and tested in this repository, not phase percentages._
 
-**Overall: feature-complete MVP codebase, tested locally. NOT production-ready.** Production readiness is blocked on owner-supplied assets, credentials, legal review, owner financial decisions and content approval (see [Outstanding dependencies](#outstanding-dependencies)). No contract, formula or content has been approved or published by this build, and nothing has been deployed.
+**Overall: feature-complete MVP codebase, tested locally. NOT production-ready.** Production readiness is blocked on owner-supplied assets, credentials, legal review, owner financial decisions and content approval (see [Outstanding dependencies](#outstanding-dependencies)). No contract, formula or content has been approved or published by this build.
+
+**Staging deployment (Vercel):** https://venturecape.vercel.app — project `venturecape`, deployed from branch `claude/amazing-hypatia-olgjmi`, env `CONTENT_PREVIEW=1` (draft pages visible with a draft banner) and `SITE_NOINDEX=1` (robots.txt disallows all, every response `X-Robots-Tag: noindex`, empty sitemap). Verified live: home, about, services, a service page, calculator, apply, admin all return 200 with no browser console errors. No database is connected yet, so forms, admin login and signing show their "not configured" states.
 
 ---
 
@@ -13,7 +15,7 @@ _Last updated: 2026-12-16. Status reflects what was actually built and tested in
 | Lint | `npm run lint` | ✅ 0 errors, 0 warnings |
 | Typecheck | `npm run typecheck` | ✅ clean |
 | Production build | `npm run build` | ✅ 83 static pages + dynamic routes |
-| Unit tests | `npm test` | ✅ 88 passed (DB suites skipped without a test DB) |
+| Unit tests | `npm test` | ✅ 91 passed (DB suites skipped without a test DB) |
 | Unit + DB integration | `npm run test:db` (local PostgreSQL 16) | ✅ **142 passed** (88 unit + 54 integration) |
 | End-to-end | `npm run test:e2e` (Chromium, desktop 1366×900 + Pixel 7 mobile) | ✅ **30 passed** |
 | Content report | `npm run content:report` | ✅ 54/54 service pages and 5/5 hubs pass automated checks; 0 published |
@@ -90,8 +92,8 @@ _Last updated: 2026-12-16. Status reflects what was actually built and tested in
 | Asset ownership rates, payment waterfall, royalty overlap, accounting definitions, "eligible upfront" definition | Owner + legal/accounting |
 | Intro video (MP4/WebM) + poster, final logo | Produce and place in `public/media/` |
 | Earth texture licence confirmation | Owner |
-| Hosting, PostgreSQL/Supabase, domain/HTTPS | Owner credentials |
-| Email (Resend key, verified sending domain), contact/proposals addresses | Required before issuing any agreement (production refuses without it) |
+| Hosting | ✅ Vercel (staging live). Still needed: PostgreSQL/Supabase `DATABASE_URL`, `APP_SECRET`, `DATA_ENCRYPTION_KEY`, `APP_URL`, domain |
+| Email: Google Workspace on the secondary domain — code supports SMTP (`SMTP_HOST/PORT/USER/PASSWORD` app password + `EMAIL_FROM`); Resend remains optional fallback. Contact/proposals addresses | Required before issuing any agreement (production refuses without it) |
 | FX provider decision (`ecb` available) | Required to accept non-USD submissions |
 | OpenAI API key and model choice | Optional; AI analysis disabled without it |
 | Content approvals (founder, editorial, compliance), reference verification, keyword research | Before any page is published or indexed |
