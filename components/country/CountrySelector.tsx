@@ -94,7 +94,7 @@ export function CountrySelector({
         id={listId}
         role="listbox"
         aria-label="Countries and territories"
-        className="max-h-56 min-h-24 overflow-y-auto rounded-lg border border-white/10 bg-black/40 p-1 sm:max-h-72"
+        className="h-56 overflow-y-auto rounded-lg border border-white/10 bg-black/40 p-1 sm:h-72"
       >
         {results.length === 0 && <li className="p-3 text-sm text-muted">No matching country or territory.</li>}
         {results.map((c, i) => {
