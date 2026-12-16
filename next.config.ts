@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Staging/preview deployments: nothing is indexed.
+      ...(process.env.SITE_NOINDEX === "1"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }]
+        : []),
       {
         // Private routes are never indexed — enforced by header as well as auth.
         source: "/(admin|sign|api)/:path*",

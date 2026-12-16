@@ -11,7 +11,7 @@ export function pageMetadata({ title, description, path, noindex = false, absolu
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: SITE.name, type: "website" },
     twitter: { card: "summary_large_image", title, description },
-    robots: noindex ? { index: false, follow: false, nocache: true } : { index: true, follow: true },
+    robots: noindex || SITE.noindex ? { index: false, follow: false, nocache: true } : { index: true, follow: true },
   };
 }
 

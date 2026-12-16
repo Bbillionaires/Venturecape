@@ -8,7 +8,21 @@ export const env = {
   get openaiModel() { return process.env.OPENAI_MODEL || "gpt-5"; },
   get contentPreview() { return process.env.CONTENT_PREVIEW === "1"; },
   get fxProvider() { return (process.env.FX_PROVIDER || "none") as "none" | "ecb"; },
-  get emailProvider() { return process.env.RESEND_API_KEY ? "resend" : "none"; },
+  /** SMTP (e.g. Google Workspace) takes precedence over Resend when both are set. */
+  get emailProvider(): "smtp" | "resend" | "none" {
+    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD) return "smtp";
+    return process.env.RESEND_API_KEY ? "resend" : "none";
+  },
+  get smtp() {
+    return {
+      host: process.env.SMTP_HOST || "",
+      port: Number(process.env.SMTP_PORT || 465),
+      user: process.env.SMTP_USER || "",
+      password: process.env.SMTP_PASSWORD || "",
+    };
+  },
+  /** When "1", every page is noindex (staging/preview deployments). */
+  get siteNoindex() { return process.env.SITE_NOINDEX === "1"; },
   get resendKey() { return process.env.RESEND_API_KEY || null; },
   get emailFrom() { return process.env.EMAIL_FROM || null; },
   /** 32-byte base64 key for AES-256-GCM field encryption. */

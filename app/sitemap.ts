@@ -7,6 +7,7 @@ export const revalidate = 3600;
 
 /** Only published (indexable) content is listed — drafts are never in the sitemap. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (SITE.noindex) return [];
   const statics = ["", "/about", "/founder-philosophy", "/how-it-works", "/services", "/find-an-opportunity", "/network", "/apply", "/calculator", "/resources", "/contact", "/privacy"];
   const entries: MetadataRoute.Sitemap = statics.map((p) => ({ url: `${SITE.url}${p}`, changeFrequency: "monthly", priority: p === "" ? 1 : 0.6 }));
   for (const c of CATEGORIES) {

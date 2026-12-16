@@ -4,7 +4,7 @@ import { q } from "@/lib/server/db";
 import { publishDueContent } from "@/lib/server/admin-ops";
 import { loadActiveFormula } from "@/lib/server/compensation";
 import { isAiConfigured } from "@/lib/server/ai";
-import { isEmailConfigured } from "@/lib/server/email";
+import { emailProviderLabel, isEmailConfigured } from "@/lib/server/email";
 import { env } from "@/lib/server/env";
 import { Badge, Flash, Panel, Table, fmtDate } from "@/components/admin/ui";
 
@@ -30,7 +30,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Panel title="Readiness">
         <ul className="grid gap-2 text-sm sm:grid-cols-2">
           <li>Formula: {formula.provisional ? <Badge tone="warn">No owner-approved version — quotes cannot be approved</Badge> : <Badge tone="good">{formula.config.version} approved</Badge>}</li>
-          <li>Email delivery: {isEmailConfigured() ? <Badge tone="good">configured</Badge> : <Badge tone="warn">not configured (dev log only)</Badge>}</li>
+          <li>Email delivery: {isEmailConfigured() ? <Badge tone="good">configured — {emailProviderLabel()}</Badge> : <Badge tone="warn">not configured (dev log only)</Badge>}</li>
           <li>AI analysis: {isAiConfigured() ? <Badge tone="good">configured ({env.openaiModel})</Badge> : <Badge tone="warn">OPENAI_API_KEY missing</Badge>}</li>
           <li>FX provider: {env.fxProvider === "none" ? <Badge tone="warn">none — non-USD submissions blocked</Badge> : <Badge tone="good">{env.fxProvider}</Badge>}</li>
           <li>Content preview mode: {env.contentPreview ? <Badge tone="warn">ON — drafts visible (noindex)</Badge> : <Badge tone="good">off</Badge>}</li>

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/icon.svg" },
+  ...(SITE.noindex ? { robots: { index: false, follow: false, nocache: true } } : {}),
 };
 
 export const viewport: Viewport = {

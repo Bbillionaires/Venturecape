@@ -12,6 +12,8 @@ export const SITE = {
   /** Public contact email is only shown once configured (spec: do not advertise unconfigured address). */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   proposalsEmail: process.env.NEXT_PUBLIC_PROPOSALS_EMAIL || null,
+  /** Staging/preview: SITE_NOINDEX=1 makes every page noindex and robots.txt disallow all. */
+  noindex: process.env.SITE_NOINDEX === "1",
 } as const;
 
 export const NAV = [
