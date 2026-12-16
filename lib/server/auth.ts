@@ -22,19 +22,7 @@ export interface AdminSession {
   mfaPassed: boolean;
 }
 
-export async function createAdmin(email: string, displayName: string, password: string, roles: AdminRole[]) {
-  if (password.length < 14) throw new Error("Admin passwords must be at least 14 characters");
-  return tx(async (c) => {
-    const row = await q1<{ id: string }>(
-      "insert into admin_users (email, display_name, password_hash) values ($1,$2,$3) returning id",
-      [email.toLowerCase(), displayName, hashPassword(password)],
-      c,
-    );
-    for (const r of roles) await q("insert into admin_role_grants (admin_id, role) values ($1,$2)", [row!.id, r], c);
-    await audit(c, { actorType: "system", action: "admin.created", entityType: "admin_user", entityId: row!.id, details: { roles } });
-    return row!.id;
-  });
-}
+export { createAdmin } from "./admin-users";
 
 /** Returns a raw session token on success. Generic failure message prevents account enumeration. */
 export async function login(email: string, password: string, ipHash: string | null, userAgent: string | null): Promise<string> {

@@ -4,7 +4,7 @@
  *   ADMIN_EMAIL=you@example.com ADMIN_NAME="De'Aris Henry" ADMIN_PASSWORD='…' npm run admin:bootstrap
  * The owner must enrol TOTP MFA at first login.
  */
-import { createAdmin } from "../lib/server/auth";
+import { createAdmin } from "../lib/server/admin-users";
 
 const email = process.env.ADMIN_EMAIL, name = process.env.ADMIN_NAME, pw = process.env.ADMIN_PASSWORD;
 if (!email || !name || !pw) {

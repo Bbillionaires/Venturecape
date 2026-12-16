@@ -1,4 +1,5 @@
 import "server-only";
+import { EmailNotConfiguredError } from "./email";
 import { NextResponse, type NextRequest } from "next/server";
 import { ZodError } from "zod";
 import { DbNotConfiguredError } from "./db";
@@ -42,6 +43,9 @@ export function handleError(err: unknown, context: string) {
       { error: "Validation failed", fields: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })) },
       { status: 422 },
     );
+  }
+  if (err instanceof EmailNotConfiguredError) {
+    return NextResponse.json({ error: "Email delivery is not configured yet. Please contact VentureCape." }, { status: 503 });
   }
   if (err instanceof DbNotConfiguredError) {
     return NextResponse.json({ error: "Submissions are not available yet: storage has not been configured." }, { status: 503 });

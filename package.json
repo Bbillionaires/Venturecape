@@ -6,7 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:db": "TEST_DATABASE_URL=${TEST_DATABASE_URL:-postgres://vc_app:vc_local_dev@localhost:5432/venturecape_test} vitest run",
+    "test:e2e": "playwright test --trace off",
+    "geodata": "tsx scripts/build-geodata.ts",
+    "content:report": "tsx scripts/content-report.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed-sql": "tsx scripts/gen-seed.ts",
+    "admin:bootstrap": "tsx --conditions=react-server scripts/admin-bootstrap.ts"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",

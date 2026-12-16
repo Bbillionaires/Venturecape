@@ -30,15 +30,17 @@ export function CountryProvider({ children, hasIntroVideo }: { children: ReactNo
   const [hydrated, setHydrated] = useState(false);
   const [entrance, setEntrance] = useState<EntranceMode | null>(null);
 
+  // One-time hydration from localStorage (an external system); it cannot run during SSR.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const stored = readStoredCountry();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from localStorage
     if (stored) {
       setCountry(getCountry(stored.code) ?? null);
       setConfirmedAt(stored.confirmedAt);
     }
     setHydrated(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const confirmCountry = useCallback((code: string) => {
     const saved = writeStoredCountry(code);

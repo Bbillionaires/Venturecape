@@ -15,5 +15,7 @@ export default defineConfig({
     pool: "forks",
     testTimeout: 20000,
     fileParallelism: false,
+    globalSetup: ["tests/integration/global-setup.ts"],
+    setupFiles: ["tests/integration/env.ts"],
   },
 });

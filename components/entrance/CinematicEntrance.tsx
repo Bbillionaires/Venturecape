@@ -54,6 +54,7 @@ export default function CinematicEntrance({
   // Decide the first state on mount.
   useEffect(() => {
     const rm = prefersReducedMotion();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads a browser media query on mount (unavailable during SSR)
     setReducedMotion(rm);
     if (mode === "auto") {
       const stored = readStoredCountry();
@@ -102,7 +103,7 @@ export default function CinematicEntrance({
       aria-labelledby="vc-entrance-title"
       aria-describedby="vc-entrance-desc"
       tabIndex={-1}
-      className="fixed inset-0 z-[100] overflow-y-auto bg-space text-ink"
+      className="fixed inset-0 z-[100] overflow-y-auto overflow-x-hidden bg-space text-ink"
       data-testid="entrance"
       data-state={state}
     >
@@ -111,7 +112,7 @@ export default function CinematicEntrance({
       ) : (
         <div className="relative min-h-full">
           <div className="starfield" aria-hidden="true" />
-          <div className="relative mx-auto grid min-h-full max-w-7xl grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:py-10">
+          <div className="relative mx-auto grid min-h-full max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:py-10">
             <header className="lg:col-span-2 fade-in text-center">
               <div className="mx-auto flex items-center justify-center gap-3">
                 <Emblem className="h-10 w-10" />
@@ -128,7 +129,7 @@ export default function CinematicEntrance({
 
             <section
               aria-label="Globe"
-              className="relative h-[42vh] min-h-[260px] overflow-hidden rounded-2xl gold-border bg-black/30 sm:h-[52vh] lg:h-[62vh]"
+              className="relative h-[42vh] min-h-[260px] min-w-0 overflow-hidden rounded-2xl gold-border bg-black/30 sm:h-[52vh] lg:h-[62vh]"
             >
               {globeFailure ? (
                 <div className="grid h-full place-items-center p-6 text-center" data-testid="globe-fallback">
@@ -152,7 +153,7 @@ export default function CinematicEntrance({
               )}
             </section>
 
-            <section aria-label="Choose your country" className="card flex flex-col gap-4 p-4 sm:p-5">
+            <section aria-label="Choose your country" className="card flex min-w-0 flex-col gap-4 p-4 sm:p-5">
               <CountrySelector selectedCode={pending} onSelect={setPending} autoFocus />
               <p className="text-xs text-muted">
                 Your choice tailors language, currency display and which legal review applies. It is stored only on this
@@ -236,7 +237,7 @@ function Intro({ hasVideo, onDone }: { hasVideo: boolean; onDone: () => void }) 
       {useVideo ? (
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           src={src}
           poster="/media/intro-poster.webp"
           muted
@@ -249,7 +250,7 @@ function Intro({ hasVideo, onDone }: { hasVideo: boolean; onDone: () => void }) 
           data-testid="intro-video"
         />
       ) : (
-        <div className="absolute inset-0" data-testid="intro-starfield" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0" data-testid="intro-starfield" aria-hidden="true">
           <div className="starfield" />
           <div className="absolute inset-0 grid place-items-center">
             <div className="emblem-rise flex flex-col items-center">
@@ -266,15 +267,11 @@ function Intro({ hasVideo, onDone }: { hasVideo: boolean; onDone: () => void }) 
           </div>
         </div>
       )}
-      <button
-        ref={skipRef}
-        type="button"
-        onClick={onDone}
-        className="btn-outline absolute right-4 top-4 z-10 bg-space/60 backdrop-blur"
-        data-testid="skip-intro"
-      >
-        Skip animation
-      </button>
+      <div className="absolute right-4 top-4 z-20" style={{ top: "max(1rem, env(safe-area-inset-top))" }}>
+        <button ref={skipRef} type="button" onClick={onDone} className="btn-outline bg-space/60 backdrop-blur" data-testid="skip-intro">
+          Skip animation
+        </button>
+      </div>
     </div>
   );
 }
