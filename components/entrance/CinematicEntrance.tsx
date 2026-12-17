@@ -8,6 +8,7 @@ import { CountrySelector } from "@/components/country/CountrySelector";
 import { getCountry } from "@/lib/countries";
 import { readStoredCountry } from "@/lib/country-storage";
 import { useFocusTrap } from "./useFocusTrap";
+import { CometCape } from "./CometCape";
 import type { GlobeFailure } from "./GlobeView";
 import type { EntranceMode } from "@/components/country/CountryProvider";
 
@@ -20,7 +21,7 @@ export type EntranceState = "loading" | "intro" | "globe" | "website";
 
 const VIDEO_TIMEOUT_MS = 15_000; // hard cap on the intro
 const VIDEO_START_TIMEOUT_MS = 5_000; // slow device / stalled network
-const STARFIELD_INTRO_MS = 6_500;
+const STARFIELD_INTRO_MS = 7_000;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
@@ -252,16 +253,12 @@ function Intro({ hasVideo, onDone }: { hasVideo: boolean; onDone: () => void }) 
       ) : (
         <div className="pointer-events-none absolute inset-0" data-testid="intro-starfield" aria-hidden="true">
           <div className="starfield" />
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="emblem-rise flex flex-col items-center">
-              <Emblem className="h-28 w-28 drop-shadow-[0_0_30px_rgba(212,175,55,0.6)]" />
-            </div>
-          </div>
-          <div className="absolute inset-x-0 bottom-[18%] text-center">
-            <p className="fade-in font-display text-3xl text-gold-gradient sm:text-5xl" style={{ animationDelay: "1.5s" }}>
+          <CometCape />
+          <div className="absolute inset-x-0 bottom-[12%] px-4 text-center">
+            <p className="fade-in font-display text-3xl text-gold-gradient sm:text-5xl" style={{ animationDelay: "2.6s" }}>
               Every Venture Needs a Cape
             </p>
-            <p className="fade-in mt-3 text-lg text-ink/80" style={{ animationDelay: "3s" }}>
+            <p className="fade-in mt-3 text-lg text-ink/80" style={{ animationDelay: "3.6s" }}>
               Opportunity Has No Borders
             </p>
           </div>

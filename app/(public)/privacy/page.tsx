@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Privacy Notice",
-  description: "How VentureCape collects, uses, protects and retains information submitted through VentureCape.com.",
+  description: "How VentureCape collects, uses, protects and retains information submitted through TheVentureCape.com.",
   path: "/privacy",
 });
 

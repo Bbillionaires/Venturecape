@@ -1,10 +1,10 @@
-# BUILD_STATUS — VentureCape.com
+# BUILD_STATUS — VentureCape (theventurecape.com)
 
 _Last updated: 2026-12-16. Status reflects what was actually built and tested in this repository, not phase percentages._
 
 **Overall: feature-complete MVP codebase, tested locally. NOT production-ready.** Production readiness is blocked on owner-supplied assets, credentials, legal review, owner financial decisions and content approval (see [Outstanding dependencies](#outstanding-dependencies)). No contract, formula or content has been approved or published by this build.
 
-**Staging deployment (Vercel):** https://venturecape.vercel.app — project `venturecape`, deployed from branch `claude/amazing-hypatia-olgjmi`, env `CONTENT_PREVIEW=1` (draft pages visible with a draft banner) and `SITE_NOINDEX=1` (robots.txt disallows all, every response `X-Robots-Tag: noindex`, empty sitemap). Verified live: home, about, services, a service page, calculator, apply, admin all return 200 with no browser console errors. No database is connected yet, so forms, admin login and signing show their "not configured" states.
+**Staging deployment (Vercel):** https://theventurecape.com (also https://venturecape.vercel.app; www redirects to the apex) — project `venturecape`, deployed from branch `claude/amazing-hypatia-olgjmi`, env `CONTENT_PREVIEW=1` (draft pages visible with a draft banner) and `SITE_NOINDEX=1` (robots.txt disallows all, every response `X-Robots-Tag: noindex`, empty sitemap). Verified live: home, about, services, a service page, calculator, apply, admin all return 200 with no browser console errors. No database is connected yet, so forms, admin login and signing show their "not configured" states.
 
 ---
 
@@ -90,9 +90,9 @@ _Last updated: 2026-12-16. Status reflects what was actually built and tested in
 | Legal review of master terms v0.1 and schedules | Owner reports counsel review complete (2026-12-17); counsel will send any changes. Still to do once the database is live: record the review and owner approval in Admin → Agreements (the system blocks issuing agreements until then) |
 | Formula approval (20% standard floor working assumption) and decision on 5% reduced floor | Owner, Admin → Formulas |
 | Asset ownership rates, payment waterfall, royalty overlap, accounting definitions, "eligible upfront" definition | Owner + legal/accounting |
-| Intro video (MP4/WebM) + poster, final logo | Produce and place in `public/media/` |
+| Intro video (MP4/WebM) + poster, final logo (current intro: animated comet-trail cape fallback) | Produce and place in `public/media/` |
 | Earth texture licence confirmation | Owner |
-| Hosting | ✅ Vercel (staging live). Still needed: PostgreSQL/Supabase `DATABASE_URL`, `APP_SECRET`, `DATA_ENCRYPTION_KEY`, `APP_URL`, domain |
+| Hosting / domain | ✅ Vercel; theventurecape.com registered on Vercel with Vercel DNS and attached (venturecape.com was taken by a third party). Still needed: PostgreSQL/Supabase `DATABASE_URL`, `APP_SECRET`, `DATA_ENCRYPTION_KEY` |
 | Email: Google Workspace on the secondary domain — code supports SMTP (`SMTP_HOST/PORT/USER/PASSWORD` app password + `EMAIL_FROM`); Resend remains optional fallback. Contact/proposals addresses | Required before issuing any agreement (production refuses without it) |
 | FX provider decision (`ecb` available) | Required to accept non-USD submissions |
 | OpenAI API key and model choice | Optional; AI analysis disabled without it |

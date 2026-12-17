@@ -1,4 +1,4 @@
-# VentureCape.com
+# VentureCape (theventurecape.com)
 
 Website and private operations console for **VentureCape**, a division of One United Enterprise LLC.
 *Every Venture Needs a Cape — Opportunity Has No Borders.*

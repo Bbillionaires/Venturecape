@@ -1,6 +1,6 @@
 export const SITE = {
   name: "VentureCape",
-  url: (process.env.APP_URL ?? "https://venturecape.com").replace(/\/$/, ""),
+  url: (process.env.APP_URL ?? "https://theventurecape.com").replace(/\/$/, ""),
   slogan: "Every Venture Needs a Cape",
   secondarySlogan: "Opportunity Has No Borders",
   parent: "One United Enterprise LLC",
