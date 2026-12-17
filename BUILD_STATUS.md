@@ -87,7 +87,7 @@ _Last updated: 2026-12-16. Status reflects what was actually built and tested in
 ## Outstanding dependencies
 | Item | Owner action |
 |---|---|
-| Legal review of master terms v0.1 and schedules; e-sign validity per jurisdiction | Qualified counsel; then record review and owner approval in Admin → Agreements |
+| Legal review of master terms v0.1 and schedules | Owner reports counsel review complete (2026-12-17); counsel will send any changes. Still to do once the database is live: record the review and owner approval in Admin → Agreements (the system blocks issuing agreements until then) |
 | Formula approval (20% standard floor working assumption) and decision on 5% reduced floor | Owner, Admin → Formulas |
 | Asset ownership rates, payment waterfall, royalty overlap, accounting definitions, "eligible upfront" definition | Owner + legal/accounting |
 | Intro video (MP4/WebM) + poster, final logo | Produce and place in `public/media/` |
@@ -100,7 +100,7 @@ _Last updated: 2026-12-16. Status reflects what was actually built and tested in
 
 ## Next steps
 1. Provision database + hosting, set environment, run migrations, bootstrap owner, enrol MFA.
-2. Counsel reviews master terms; owner approves formula and floors.
+2. Record the completed legal review and owner approval in Admin → Agreements; owner approves formula and floors.
 3. Configure email and FX; run one internal test engagement end-to-end in staging.
 4. Editorial/compliance pass on service pages and hubs; verify references; publish progressively.
 5. Build remaining admin screens (interests/payments/appointments, user management), write articles from briefs, add analytics/Search Console.
