@@ -121,3 +121,10 @@ supabase/migrations        SQL schema, RLS, seed
 scripts/                   migrate, geodata, seed generation, content report, admin bootstrap
 tests/unit|integration|e2e Vitest and Playwright suites
 ```
+
+## Production setup (Vercel + Railway)
+
+- The site runs on Vercel; PostgreSQL runs on Railway (project `venturecape`).
+- Vercel env: `DATABASE_URL` (Railway public URL), `APP_URL`, `APP_SECRET`, `DATA_ENCRYPTION_KEY`, `SETUP_TOKEN`, `SITE_NOINDEX`, `CONTENT_PREVIEW`, email settings.
+- `npm run vercel-build` applies pending migrations before `next build` when `DATABASE_URL` is set (Supabase API roles are created automatically on plain PostgreSQL).
+- First owner: open `/admin/setup`, enter `SETUP_TOKEN`, create the account, then enrol two-step verification. The page closes once any admin exists.

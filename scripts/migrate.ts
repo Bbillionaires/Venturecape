@@ -2,7 +2,8 @@
  * Applies supabase/migrations/*.sql in order, once each, inside transactions.
  * Works against Supabase Postgres (DATABASE_URL = the direct/session connection
  * string) or any PostgreSQL 15+. `--bootstrap-local` first creates the Supabase
- * roles locally (never use that flag against Supabase).
+ * roles locally. Roles are also created automatically when missing (plain
+ * PostgreSQL such as Railway). `--if-configured` exits quietly without a URL.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -10,11 +11,22 @@ import { Client } from "pg";
 
 async function main() {
   const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
+  if (!url) {
+    // Deploy builds call this with --if-configured: no database yet means nothing to migrate.
+    if (process.argv.includes("--if-configured")) {
+      console.log("DATABASE_URL not set; skipping migrations");
+      return;
+    }
+    throw new Error("DATABASE_URL is not set");
+  }
   const client = new Client({ connectionString: url });
   await client.connect();
   try {
-    if (process.argv.includes("--bootstrap-local")) {
+    // Plain PostgreSQL (local, Railway) lacks the Supabase API roles that the
+    // RLS migration revokes from; create them (no login) if missing. On
+    // Supabase they already exist and this is a no-op.
+    const roles = await client.query("select count(*)::int as n from pg_roles where rolname in ('anon','authenticated','service_role')");
+    if (roles.rows[0].n < 3 || process.argv.includes("--bootstrap-local")) {
       await client.query(fs.readFileSync(path.join(__dirname, "../tests/db/bootstrap-local.sql"), "utf8"));
     }
     await client.query(`create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())`);

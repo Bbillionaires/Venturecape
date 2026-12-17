@@ -10,6 +10,7 @@ import { rateLimit } from "@/lib/server/rate-limit";
 import { logError } from "@/lib/server/redact";
 import { HttpError } from "@/lib/server/http";
 import * as ops from "@/lib/server/admin-ops";
+import { createInitialOwner, SetupError } from "@/lib/server/admin-users";
 import * as agreements from "@/lib/server/agreements";
 import { runAiRecommendation, verifyAuthority } from "@/lib/server/ai";
 import { ScheduleInputSchema } from "@/lib/server/schedules";
@@ -54,6 +55,25 @@ export async function loginAction(fd: FormData) {
   if (!token) redirect("/admin/login?error=" + encodeURIComponent("Invalid email or password"));
   await setSessionCookie(token);
   redirect("/admin/mfa");
+}
+
+export async function setupOwnerAction(fd: FormData) {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || null;
+  const back = (msg: string) => redirect("/admin/setup?error=" + encodeURIComponent(msg));
+  const rl = await rateLimit(`admin-setup:${hashIp(ip) ?? "unknown"}`, 5, 3600);
+  if (!rl.ok) back("Too many attempts. Try again later.");
+  const password = String(fd.get("password") ?? "");
+  if (password !== String(fd.get("confirm") ?? "")) back("Passwords do not match");
+  let error: string | null = null;
+  try {
+    await createInitialOwner({ token: String(fd.get("token") ?? ""), email: str(fd, "email"), displayName: str(fd, "displayName"), password });
+  } catch (e) {
+    if (e instanceof SetupError) error = e.message;
+    else { logError("admin.setup", e); error = "Setup failed. Please try again."; }
+  }
+  if (error) back(error);
+  redirect("/admin/login?ok=" + encodeURIComponent("Owner account created. Sign in to set up two-step verification."));
 }
 
 export async function startMfaSetupAction() {

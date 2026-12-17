@@ -21,6 +21,11 @@ export const env = {
       password: process.env.SMTP_PASSWORD || "",
     };
   },
+  /** One-time code for creating the first owner account at /admin/setup (>= 32 chars). */
+  get setupToken() {
+    const t = process.env.SETUP_TOKEN || "";
+    return t.length >= 32 ? t : null;
+  },
   /** When "1", every page is noindex (staging/preview deployments). */
   get siteNoindex() { return process.env.SITE_NOINDEX === "1"; },
   get resendKey() { return process.env.RESEND_API_KEY || null; },

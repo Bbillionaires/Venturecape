@@ -15,7 +15,8 @@
     "content:report": "tsx scripts/content-report.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed-sql": "tsx scripts/gen-seed.ts",
-    "admin:bootstrap": "tsx --conditions=react-server scripts/admin-bootstrap.ts"
+    "admin:bootstrap": "tsx --conditions=react-server scripts/admin-bootstrap.ts",
+    "vercel-build": "tsx scripts/migrate.ts --if-configured && next build"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",
