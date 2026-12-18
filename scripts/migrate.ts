@@ -19,6 +19,14 @@ async function main() {
     }
     throw new Error("DATABASE_URL is not set");
   }
+  let host = "";
+  try { host = new URL(url).hostname; } catch { /* let pg report the malformed URL */ }
+  if (host.endsWith(".railway.internal") && !process.env.RAILWAY_ENVIRONMENT) {
+    throw new Error(
+      "DATABASE_URL points at Railway's private network (*.railway.internal), which is only reachable from inside Railway. " +
+        "Use the Postgres service's DATABASE_PUBLIC_URL (host *.proxy.rlwy.net) instead.",
+    );
+  }
   const client = new Client({ connectionString: url });
   await client.connect();
   try {
